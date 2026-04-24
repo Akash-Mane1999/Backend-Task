@@ -134,4 +134,28 @@ console.log(original.address.city);
 //outout: 3 3 3
 //when using var all callbacks share the same variable , so they print the final value same.
 
+//10
+if (!Array.prototype.myMap) {
+  Array.prototype.myMap = function (callback, thisArg) {
+    if (this == null) {
+      throw new TypeError("Array.prototype.myMap called on null or undefined");
+    }
+
+    if (typeof callback !== "function") {
+      throw new TypeError(callback + " is not a function");
+    }
+
+    const result = [];
+    const arr = this;
+
+    for (let i = 0; i < arr.length; i++) {
+      if (i in arr) {
+        result[i] = callback.call(thisArg, arr[i], i, arr);
+      }
+    }
+
+    return result;
+  };
+}
+
 
