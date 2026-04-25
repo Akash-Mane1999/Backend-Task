@@ -41,7 +41,7 @@ function Example() {
 }
 
 //4
-//In React, a controlled component is an input element (like <input>, <textarea>, or <select>) whose value is entirely managed by the component's state.
+//In React, a controlled component is an input element  whose value is entirely managed by the component's state.
 // Instead of the DOM maintaining its own internal state, React becomes the "single source of truth" for the input's value.
 
 //5
